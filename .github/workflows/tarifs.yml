@@ -1,0 +1,56 @@
+name: Tarifs depuis Google Sheets
+
+# Vérifie le Google Sheet des tarifs toutes les 30 minutes, de 7 h à 20 h (heure d'hiver de Paris),
+# et peut être lancé à la main (onglet Actions › « Run workflow »).
+# Si un prix a changé, la page des prix est régénérée et envoyée : Netlify la met en ligne.
+on:
+  schedule:
+    - cron: '*/30 6-19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tarifs
+  cancel-in-progress: false
+
+jobs:
+  tarifs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Lien « Publier sur le web › CSV » du Google Sheet, à saisir dans
+      # Settings › Secrets and variables › Actions › onglet Variables › TARIFS_CSV_URL
+      TARIFS_CSV_URL: ${{ vars.TARIFS_CSV_URL }}
+    steps:
+      - name: Lien configuré ?
+        id: lien
+        run: |
+          if [ -z "$TARIFS_CSV_URL" ]; then
+            echo "::notice title=Tarifs::Lien Google Sheets non configuré (variable TARIFS_CSV_URL) : rien à faire."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.lien.outputs.ok == '1'
+
+      - name: Générer la page des prix
+        if: steps.lien.outputs.ok == '1'
+        run: python3 outils/generer_tarifs.py "$TARIFS_CSV_URL"
+
+      - name: Envoyer si les tarifs ont changé
+        if: steps.lien.outputs.ok == '1'
+        run: |
+          if git diff --quiet -- site/tarifs-9ac437.html; then
+            echo "::notice title=Tarifs::Aucun changement de prix."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/tarifs-9ac437.html
+          git commit -m "Tarifs mis à jour depuis Google Sheets"
+          git push
+          echo "::notice title=Tarifs::Nouveaux prix envoyés : Netlify les met en ligne."

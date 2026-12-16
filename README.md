@@ -8,6 +8,21 @@ Les prix sont sur une page à part (`site/tarifs-9ac437.html`), accessible uniqu
 2. Netlify lit `netlify.toml` : rien à compiler, le dossier publié est `site/`. Cliquer sur **Deploy**.
 3. Ensuite, chaque modification envoyée sur la branche `main` est mise en ligne automatiquement.
 
+## Mettre à jour les prix (Google Sheets)
+1. Importer `donnees/tarifs.csv` dans un Google Sheet (Fichier › Importer › Importer › Remplacer la feuille).
+2. Ne pas renommer ni déplacer les 5 colonnes : Rubrique, Sous-rubrique, Produit, Prix, Note.
+   - Prix : `4,50`, `4,50 €`, `+0,50`, `gratuit`, `offert`, `[PRIX]` ou vide.
+   - Une ligne avec seulement une Note ajoute une remarque en italique.
+   - L'ordre des lignes est l'ordre d'affichage.
+3. Fichier › Partager › Publier sur le web : la feuille, format **CSV** › Publier, puis copier le lien.
+4. Dans GitHub : Settings › Secrets and variables › Actions › onglet **Variables** › New repository variable
+   `TARIFS_CSV_URL` = le lien copié.
+5. C'est tout : toutes les 30 minutes (7 h–20 h), les changements sont repris et mis en ligne.
+   Pour forcer tout de suite : onglet Actions › « Tarifs depuis Google Sheets » › Run workflow.
+
+Si le tableau est mal rempli (colonnes changées, aucun produit valide) ou si Google ne répond pas,
+la page en ligne n'est pas modifiée et une erreur apparaît dans l'onglet Actions.
+
 ## Faire une modification
 Les modifications sont préparées avec Claude (maquette + génération des pages), puis envoyées dans ce dépôt.
 L'historique GitHub permet de revenir à n'importe quelle version précédente.

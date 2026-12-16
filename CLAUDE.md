@@ -8,6 +8,7 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Pages publiques : `index.html` (accueil), `carte.html` (la carte, **sans aucun prix**), `infos.html`.
 - Page des prix : `tarifs-9ac437.html`, ouverte **uniquement** par le QR code des tables. Elle n'est liée depuis aucune page, reste toujours en `noindex` et n'entre jamais dans un sitemap. Ne jamais afficher de prix ailleurs sur le site. Si son nom change, il faut régénérer et réimprimer le QR code.
 - Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
+- **La page des prix est générée**, ne jamais la modifier à la main : la source est le Google Sheet du commerçant (lien dans la variable GitHub `TARIFS_CSV_URL`). `outils/generer_tarifs.py` la fabrique à partir du gabarit `outils/tarifs-gabarit.html` ; la tâche `.github/workflows/tarifs.yml` vérifie le tableau toutes les 30 min (7 h–20 h) et envoie la page si un prix a changé. Pour changer la mise en page de cette page, modifier le gabarit ou le générateur. `donnees/tarifs.csv` n'est que le modèle de départ du tableau.
 
 ## Charte graphique
 - Bleu nuit `#16213E` (en-têtes, pied de page, blocs forts), pêche `#FFE7C2`, crème `#FEF5EC`, caramel `#B8936B` (décor), caramel foncé `#8A6A45` / `#7A5C38` pour le texte sur fond clair.
@@ -16,7 +17,7 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Contraste du texte ≥ 4,5:1 ; cibles cliquables ≥ 44 px ; pages lisibles sur téléphone (la page des prix est lue après un scan, sur téléphone).
 
 ## Contenu
-- Ne jamais inventer de produit ni de prix : une valeur inconnue reste `[PRIX]` en attendant l'information.
+- Ne jamais inventer de produit ni de prix : une valeur inconnue reste `[PRIX]` en attendant l'information (dans le tableau, la valeur `[PRIX]` est acceptée).
 - Horaires : lundi fermé ; mardi → samedi 9h00–15h00 et 16h00–18h00 ; dimanche 9h00–14h00 (aussi dans `site/jour.js`).
 - Pas de téléphone. Instagram : https://www.instagram.com/omiamcg/ (@omiamcg).
 - Plan d'accès : capture Google Maps cliquable (mention « Carte © Google »), pas de carte intégrée (RGPD).
