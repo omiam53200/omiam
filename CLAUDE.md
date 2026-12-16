@@ -5,14 +5,15 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 
 ## Organisation
 - `site/` : le site publié tel quel (HTML statique, aucune compilation). C'est le seul dossier servi.
-- Pages : `index.html` (accueil), `carte.html`, `tarifs.html` (page ouverte par le QR code des tables), `infos.html`.
+- Pages publiques : `index.html` (accueil), `carte.html` (la carte, **sans aucun prix**), `infos.html`.
+- Page des prix : `tarifs-9ac437.html`, ouverte **uniquement** par le QR code des tables. Elle n'est liée depuis aucune page, reste toujours en `noindex` et n'entre jamais dans un sitemap. Ne jamais afficher de prix ailleurs sur le site. Si son nom change, il faut régénérer et réimprimer le QR code.
 - Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
 
 ## Charte graphique
 - Bleu nuit `#16213E` (en-têtes, pied de page, blocs forts), pêche `#FFE7C2`, crème `#FEF5EC`, caramel `#B8936B` (décor), caramel foncé `#8A6A45` / `#7A5C38` pour le texte sur fond clair.
 - Titres : Marcellus ; texte : Nunito Sans. Polices hébergées dans `site/fonts/`, jamais chargées depuis Google.
 - Logo : `images/logo-omiam-clair.png` sur fond bleu nuit, `images/logo-omiam.png` sur fond clair.
-- Contraste du texte ≥ 4,5:1 ; cibles cliquables ≥ 44 px ; pages lisibles sur téléphone (la page Tarifs est surtout lue après un scan).
+- Contraste du texte ≥ 4,5:1 ; cibles cliquables ≥ 44 px ; pages lisibles sur téléphone (la page des prix est lue après un scan, sur téléphone).
 
 ## Contenu
 - Ne jamais inventer de produit ni de prix : une valeur inconnue reste `[PRIX]` en attendant l'information.
