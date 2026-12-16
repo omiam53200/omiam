@@ -1,0 +1,27 @@
+# O'miam — site vitrine (consignes)
+
+Site vitrine de la boutique **O'miam – Sucré & Salé**, 4 rue Gambetta, 53200 Château-Gontier-sur-Mayenne.
+Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette sur un canevas Claude Design.
+
+## Organisation
+- `site/` : le site publié tel quel (HTML statique, aucune compilation). C'est le seul dossier servi.
+- Pages : `index.html` (accueil), `carte.html`, `tarifs.html` (page ouverte par le QR code des tables), `infos.html`.
+- Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
+
+## Charte graphique
+- Bleu nuit `#16213E` (en-têtes, pied de page, blocs forts), pêche `#FFE7C2`, crème `#FEF5EC`, caramel `#B8936B` (décor), caramel foncé `#8A6A45` / `#7A5C38` pour le texte sur fond clair.
+- Titres : Marcellus ; texte : Nunito Sans. Polices hébergées dans `site/fonts/`, jamais chargées depuis Google.
+- Logo : `images/logo-omiam-clair.png` sur fond bleu nuit, `images/logo-omiam.png` sur fond clair.
+- Contraste du texte ≥ 4,5:1 ; cibles cliquables ≥ 44 px ; pages lisibles sur téléphone (la page Tarifs est surtout lue après un scan).
+
+## Contenu
+- Ne jamais inventer de produit ni de prix : une valeur inconnue reste `[PRIX]` en attendant l'information.
+- Horaires : lundi fermé ; mardi → samedi 9h00–15h00 et 16h00–18h00 ; dimanche 9h00–14h00 (aussi dans `site/jour.js`).
+- Pas de téléphone. Instagram : https://www.instagram.com/omiamcg/ (@omiamcg).
+- Plan d'accès : capture Google Maps cliquable (mention « Carte © Google »), pas de carte intégrée (RGPD).
+
+## Sécurité
+- Politique de sécurité stricte (`site/_headers` pour Netlify, `site/.htaccess` pour Apache/OVH) : aucun script en ligne, aucune ressource externe. Tout script va dans un fichier `.js` du site.
+- Aucun service tiers (polices, cartes, statistiques) sans accord de Bruno : chacun implique des cookies ou l'envoi de l'IP des visiteurs (RGPD).
+- Tant que le commerçant n'a pas validé le site : garder `noindex` (balise meta + en-tête X-Robots-Tag). À retirer à la mise en production, en ajoutant alors un sitemap et des mentions légales complètes.
+- Ne jamais mettre d'identifiant, mot de passe ou clé dans le dépôt : uniquement dans les secrets GitHub ou les réglages de l'hébergeur.
