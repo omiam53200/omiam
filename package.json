@@ -1,0 +1,9 @@
+{
+  "name": "omiam-site",
+  "private": true,
+  "type": "module",
+  "description": "Site vitrine O'miam : fonctions Netlify du compteur de visites",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

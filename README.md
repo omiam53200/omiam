@@ -24,6 +24,18 @@ Les prix sont sur une page à part (`site/tarifs-9ac437.html`), accessible uniqu
 Si le tableau est mal rempli (colonnes changées, aucun produit valide) ou si Google ne répond pas,
 la page en ligne n'est pas modifiée et une erreur apparaît dans l'onglet Actions.
 
+## Statistiques de visite (privées)
+Compteur maison, sans cookie ni adresse IP : chaque page envoie seulement son nom à `/api/vue`
+(fonction Netlify), les visites sont stockées dans Netlify Blobs, regroupées par jour et conservées 13 mois.
+
+Tableau de bord : **https://omiam.netlify.app/statistiques** (identifiant + mot de passe).
+L'identifiant et le mot de passe ne sont **jamais** dans ce dépôt : les saisir dans Netlify,
+projet omiam › Project configuration › Environment variables › Add a variable :
+- `STATS_USER` = l'identifiant ;
+- `STATS_PASSWORD` = le mot de passe (cocher « Contains secret values », portée **Functions**).
+Puis Deploys › Trigger deploy › Deploy project pour qu'ils soient pris en compte.
+Sans ces deux variables, le tableau de bord reste fermé.
+
 ## Faire une modification
 Les modifications sont préparées avec Claude (maquette + génération des pages), puis envoyées dans ce dépôt.
 L'historique GitHub permet de revenir à n'importe quelle version précédente.

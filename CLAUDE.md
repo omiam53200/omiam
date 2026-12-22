@@ -10,6 +10,11 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
 - **La page des prix est générée**, ne jamais la modifier à la main : la source est le Google Sheet du commerçant (lien dans la variable GitHub `TARIFS_CSV_URL`). `outils/generer_tarifs.py` la fabrique à partir du gabarit `outils/tarifs-gabarit.html` ; la tâche `.github/workflows/tarifs.yml` vérifie le tableau **une fois par jour, vers 6 h 13 (hiver) / 7 h 13 (été)** et envoie la page si un prix a changé. Règle convenue : les changements de prix se font la veille au soir. Pour changer la mise en page de cette page, modifier le gabarit ou le générateur. `donnees/tarifs.csv` n'est que le modèle de départ du tableau.
 
+## Statistiques
+- Compteur maison : `site/stats.js` (sur les 4 pages, à garder sur toute nouvelle page) → fonction `netlify/functions/vue.mjs` (`/api/vue`) → Netlify Blobs (store `statistiques`). Aucune IP, aucun cookie, « Do Not Track » respecté, robots ignorés, conservation 13 mois.
+- Tableau de bord privé : `netlify/functions/statistiques.mjs` (`/statistiques`), Basic Auth avec les variables Netlify `STATS_USER` / `STATS_PASSWORD` (jamais dans le dépôt ; sans elles, accès fermé).
+- Pour distinguer les QR codes : ajouter `?src=table|vitrine|comptoir|tablette|flyer` à l'adresse des futurs QR codes (liste dans `netlify/lib/stats-commun.mjs`).
+
 ## Charte graphique
 - Bleu nuit `#16213E` (en-têtes, pied de page, blocs forts), pêche `#FFE7C2`, crème `#FEF5EC`, caramel `#B8936B` (décor), caramel foncé `#8A6A45` / `#7A5C38` pour le texte sur fond clair.
 - Titres : Marcellus ; texte : Nunito Sans. Polices hébergées dans `site/fonts/`, jamais chargées depuis Google.
