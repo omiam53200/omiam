@@ -17,8 +17,9 @@ Les prix sont sur une page à part (`site/tarifs-9ac437.html`), accessible uniqu
 3. Fichier › Partager › Publier sur le web : la feuille, format **CSV** › Publier, puis copier le lien.
 4. Dans GitHub : Settings › Secrets and variables › Actions › onglet **Variables** › New repository variable
    `TARIFS_CSV_URL` = le lien copié.
-5. C'est tout : toutes les 30 minutes (7 h–20 h), les changements sont repris et mis en ligne.
-   Pour forcer tout de suite : onglet Actions › « Tarifs depuis Google Sheets » › Run workflow.
+5. C'est tout : chaque matin vers 6 h 13 (hiver) / 7 h 13 (été), les changements sont repris et mis en ligne.
+   **Règle : modifier les prix la veille au soir.** Erreur urgente : onglet Actions › « Tarifs depuis Google Sheets » › Run workflow
+   (chaque mise en ligne coûte 15 des 300 crédits Netlify mensuels).
 
 Si le tableau est mal rempli (colonnes changées, aucun produit valide) ou si Google ne répond pas,
 la page en ligne n'est pas modifiée et une erreur apparaît dans l'onglet Actions.

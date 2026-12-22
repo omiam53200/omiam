@@ -8,7 +8,7 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Pages publiques : `index.html` (accueil), `carte.html` (la carte, **sans aucun prix**), `infos.html`.
 - Page des prix : `tarifs-9ac437.html`, ouverte **uniquement** par le QR code des tables. Elle n'est liée depuis aucune page, reste toujours en `noindex` et n'entre jamais dans un sitemap. Ne jamais afficher de prix ailleurs sur le site. Si son nom change, il faut régénérer et réimprimer le QR code.
 - Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
-- **La page des prix est générée**, ne jamais la modifier à la main : la source est le Google Sheet du commerçant (lien dans la variable GitHub `TARIFS_CSV_URL`). `outils/generer_tarifs.py` la fabrique à partir du gabarit `outils/tarifs-gabarit.html` ; la tâche `.github/workflows/tarifs.yml` vérifie le tableau toutes les 30 min (7 h–20 h) et envoie la page si un prix a changé. Pour changer la mise en page de cette page, modifier le gabarit ou le générateur. `donnees/tarifs.csv` n'est que le modèle de départ du tableau.
+- **La page des prix est générée**, ne jamais la modifier à la main : la source est le Google Sheet du commerçant (lien dans la variable GitHub `TARIFS_CSV_URL`). `outils/generer_tarifs.py` la fabrique à partir du gabarit `outils/tarifs-gabarit.html` ; la tâche `.github/workflows/tarifs.yml` vérifie le tableau **une fois par jour, vers 6 h 13 (hiver) / 7 h 13 (été)** et envoie la page si un prix a changé. Règle convenue : les changements de prix se font la veille au soir. Pour changer la mise en page de cette page, modifier le gabarit ou le générateur. `donnees/tarifs.csv` n'est que le modèle de départ du tableau.
 
 ## Charte graphique
 - Bleu nuit `#16213E` (en-têtes, pied de page, blocs forts), pêche `#FFE7C2`, crème `#FEF5EC`, caramel `#B8936B` (décor), caramel foncé `#8A6A45` / `#7A5C38` pour le texte sur fond clair.
@@ -21,6 +21,9 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Horaires : lundi fermé ; mardi → samedi 9h00–15h00 et 16h00–18h00 ; dimanche 9h00–14h00 (aussi dans `site/jour.js`).
 - Pas de téléphone. Instagram : https://www.instagram.com/omiamcg/ (@omiamcg).
 - Plan d'accès : capture Google Maps cliquable (mention « Carte © Google »), pas de carte intégrée (RGPD).
+
+## Crédits Netlify (offre gratuite)
+- 300 crédits par mois ; **chaque mise en production coûte 15 crédits** (≈ 20 par mois). Regrouper les modifications du site en un seul envoi ; ne pas multiplier les petits commits poussés sur `main`.
 
 ## Sécurité
 - Politique de sécurité stricte (`site/_headers` pour Netlify, `site/.htaccess` pour Apache/OVH) : aucun script en ligne, aucune ressource externe. Tout script va dans un fichier `.js` du site.

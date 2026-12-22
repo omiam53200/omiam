@@ -1,11 +1,14 @@
 name: Tarifs depuis Google Sheets
 
-# Vérifie le Google Sheet des tarifs toutes les 30 minutes, de 7 h à 20 h (heure d'hiver de Paris),
-# et peut être lancé à la main (onglet Actions › « Run workflow »).
-# Si un prix a changé, la page des prix est régénérée et envoyée : Netlify la met en ligne.
+# Vérifie le Google Sheet des tarifs UNE FOIS PAR JOUR, le matin avant l'ouverture :
+# 5 h 13 UTC = 6 h 13 à Paris en hiver, 7 h 13 en été (GitHub ne connaît que l'heure UTC).
+# Règle : les changements de prix sont faits la veille au soir dans le Google Sheet.
+# En cas d'erreur urgente : onglet Actions › « Tarifs depuis Google Sheets » › Run workflow.
+# Si un prix a changé, la page des prix est régénérée et envoyée : Netlify la met en ligne
+# (une mise en ligne = 15 crédits Netlify sur 300 par mois en offre gratuite).
 on:
   schedule:
-    - cron: '*/30 6-19 * * *'
+    - cron: '13 5 * * *'
   workflow_dispatch:
 
 permissions:
