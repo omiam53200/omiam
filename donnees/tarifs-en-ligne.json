@@ -3,31 +3,98 @@
   "rubrique": "Côté salé",
   "groupes": [
    {
-    "sous": "",
+    "sous": "Bagel",
     "items": [
      [
-      "Burger premium saumon, avocat",
-      "8,00 €"
+      "Burger Saumon",
+      "7,80 €"
      ],
      [
-      "Bagel",
-      "[PRIX]"
+      "Pastrami",
+      "7,50 €"
      ],
      [
-      "Sandwich",
-      "[PRIX]"
+      "Tomate Mozzarela",
+      "6,30 €"
      ],
      [
-      "Salade Veggie",
-      "[PRIX]"
+      "Jambon",
+      "6,50 €"
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Sandwich",
+    "items": [
+     [
+      "Jambon Emmental",
+      "4,50 €"
      ],
      [
-      "Salade César",
-      "[PRIX]"
+      "Tomate Mozzarela",
+      "6,50 €"
+     ],
+     [
+      "Poulet Roti",
+      "6,50 €"
+     ],
+     [
+      "Poulet Curry",
+      "6,50 €"
+     ],
+     [
+      "Pastrami",
+      "7,90 €"
      ]
     ],
     "notes": [
-     "[Détail des garnitures et suppléments]"
+     "Pain de la Boulangerie \"Petite Zoé\" - Saint Fort"
+    ]
+   },
+   {
+    "sous": "",
+    "items": [
+     [
+      "Salade Veggie",
+      "7,80 €"
+     ],
+     [
+      "Salade César",
+      "8,50 €"
+     ],
+     [
+      "Panini 3 fromages",
+      ""
+     ],
+     [
+      "Panini Poulet",
+      ""
+     ],
+     [
+      "Wrap Poulet César",
+      "6,30 €"
+     ],
+     [
+      "Wrap Saumon",
+      "7,00 €"
+     ],
+     [
+      "Lasagnes",
+      "9,90 €"
+     ],
+     [
+      "Tartiflettes",
+      "9,90 €"
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Pokeball",
+    "items": [],
+    "notes": [
+     "Sauce soja + 0,5 euro"
     ]
    }
   ]
@@ -40,22 +107,73 @@
     "items": [
      [
       "Cookie",
-      "[PRIX]"
+      "4,00 €"
      ],
      [
       "Carrot cake",
-      "[PRIX]"
+      "4,00 €"
      ],
      [
       "Brownie",
-      "[PRIX]"
+      "3,00 €"
      ],
      [
       "Muffin",
-      "[PRIX]"
+      "4,00 €"
+     ],
+     [
+      "Flanky",
+      "4,00 €"
+     ],
+     [
+      "Tiramisu",
+      "3,50 €"
+     ],
+     [
+      "Bubble Waffle",
+      "6,00 €"
      ]
     ],
-    "notes": []
+    "notes": [
+     "- 0,5 euro en formule"
+    ]
+   },
+   {
+    "sous": "Glace",
+    "items": [
+     [
+      "1 boule",
+      "2,50 €"
+     ],
+     [
+      "2 boules",
+      "4,00 €"
+     ],
+     [
+      "3 boules",
+      "5,50 €"
+     ]
+    ],
+    "notes": [
+     "Parfum : Pistache, Fraise, Vanille, Chocolat"
+    ]
+   },
+   {
+    "sous": "Viennoiserie",
+    "items": [
+     [
+      "Pain au chocolat",
+      "2,00 €"
+     ],
+     [
+      "Croissant",
+      "2,00 €"
+     ]
+    ],
+    "notes": [
+     "Uniquement le mercredi et le samedi",
+     "Boulangerie \"Petite Zoé\" - Saint Fort"
+    ]
    }
   ]
  },
@@ -68,10 +186,6 @@
      [
       "Espresso",
       "1,50 €"
-     ],
-     [
-      "Espresso doppio",
-      "2,80 €"
      ],
      [
       "Espresso macchiato",
@@ -122,16 +236,20 @@
       "2,50 €"
      ],
      [
+      "Affogato",
+      "3,00 €"
+     ],
+     [
       "Thé noir",
-      "1,00 €"
+      "2,00 €"
      ],
      [
       "Thé fruits rouges",
-      "1,00 €"
+      "2,00 €"
      ],
      [
       "Thé à la menthe",
-      "1,00 €"
+      "2,00 €"
      ]
     ],
     "notes": []
@@ -177,7 +295,9 @@
       "6,00 €"
      ]
     ],
-    "notes": []
+    "notes": [
+     "Base jus de pommes"
+    ]
    },
    {
     "sous": "Ice latte",
@@ -191,7 +311,7 @@
       "gratuit"
      ],
      [
-      "Lait végétal",
+      "supplément Lait végétal",
       "+0,50 €"
      ]
     ],
@@ -219,12 +339,35 @@
       "5,00 €"
      ],
      [
+      "Matcha banane",
+      "5,00 €"
+     ],
+     [
       "Matcha banane caramel",
-      "5,50 €"
+      "5,00 €"
+     ],
+     [
+      "Matcha vanille",
+      "5,00 €"
+     ],
+     [
+      "Matcha Noisette",
+      "5,00 €"
+     ],
+     [
+      "supplément Lait végétal : coco, amande ou avoine",
+      "+0,50 €"
      ]
     ],
     "notes": [
-     "Laits végétaux au choix : coco, amande ou avoine — +0,50 €"
+     "Froid ou chaud"
+    ]
+   },
+   {
+    "sous": "Chai Latte",
+    "items": [],
+    "notes": [
+     "Froid ou chaud"
     ]
    },
    {
@@ -232,11 +375,11 @@
     "items": [
      [
       "Thé glacé",
-      "[PRIX]"
+      "2,50 €"
      ],
      [
       "Citronnade",
-      "[PRIX]"
+      "2,50 €"
      ],
      [
       "Compote",
@@ -252,11 +395,11 @@
      ],
      [
       "Eau 50 cl",
-      "2,00 €"
+      "1,50 €"
      ],
      [
       "San Pellegrino 50 cl",
-      "[PRIX]"
+      "2,00 €"
      ],
      [
       "Cristaline fruitée 50 cl",
