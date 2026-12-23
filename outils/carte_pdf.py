@@ -5,7 +5,7 @@ Usage : python3 outils/carte_pdf.py <sortie.pdf>
 Le rendu PDF utilise Google Chrome / Chromium en mode sans fenêtre (préinstallé sur les machines GitHub).
 Variable CHROME facultative : chemin du navigateur à utiliser.
 """
-import html, json, os, shutil, subprocess, sys, tempfile
+import html, json, os, re, shutil, subprocess, sys, tempfile
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -23,7 +23,7 @@ def date_fr(d):
     return f'{d.day}{"er" if d.day == 1 else ""} {MOIS[d.month - 1]} {d.year}'
 
 
-def page_html(etat, quand):
+def page_html(etat, quand, compact=False):
     blocs = []
     for r in etat:
         h = [f'<section class="rub"><h2>{e(r["rubrique"])}</h2>']
@@ -74,11 +74,20 @@ h3 {{ font-size: 9.5pt; color: #7A5C38; margin: 3mm 0 1.2mm; letter-spacing: .5p
 <main class="corps">
 {chr(10).join(blocs)}
 </main>
-<div class="pied"><img src="{QR.as_uri()}" alt="QR code"><div><strong>O'miam — Sucré &amp; Salé</strong><br>
+{PIED_COMPACT if compact else f"""<div class="pied"><img src="{QR.as_uri()}" alt="QR code"><div><strong>O'miam — Sucré &amp; Salé</strong><br>
 4 rue Gambetta, 53200 Château-Gontier-sur-Mayenne · Instagram @omiamcg<br>
 Mardi → samedi 9 h – 15 h et 16 h – 18 h · dimanche 9 h – 14 h · fermé le lundi<br>
-<span style="color:#7A5C38">Carte du {e(date_fr(quand))} · scannez le QR code pour la carte en ligne</span></div></div>
+<span style="color:#7A5C38">Carte du {e(date_fr(quand))} · scannez le QR code pour la carte en ligne</span></div></div>"""}
 </div></body></html>'''
+
+
+# Pied de page réduit (une ligne dans un encadré), utilisé si la carte ne tient pas sur une page avec le bandeau complet
+PIED_COMPACT = ('<div class="pied" style="justify-content:center;padding:2.5mm 5mm;margin-bottom:7mm">'
+                "<strong>O'miam — Sucré &amp; Salé</strong></div>")
+
+
+def nb_pages(pdf):
+    return len(re.findall(rb'/Type\s*/Page[^s]', pdf.read_bytes()))
 
 
 def navigateur():
@@ -93,15 +102,21 @@ def main():
         print('Usage : carte_pdf.py <sortie.pdf>'); sys.exit(1)
     sortie = Path(sys.argv[1]).resolve()
     etat = json.loads(ETAT.read_text(encoding='utf-8'))
+    quand = datetime.now(ZoneInfo('Europe/Paris'))
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / 'carte.html'
-        src.write_text(page_html(etat, datetime.now(ZoneInfo('Europe/Paris'))), encoding='utf-8')
-        subprocess.run([navigateur(), '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
-                        '--allow-file-access-from-files', f'--print-to-pdf={sortie}', src.as_uri()],
-                       check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for compact in (False, True):
+            src.write_text(page_html(etat, quand, compact), encoding='utf-8')
+            subprocess.run([navigateur(), '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
+                            '--allow-file-access-from-files', f'--print-to-pdf={sortie}', src.as_uri()],
+                           check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if nb_pages(sortie) <= 1:
+                break
+            if not compact:
+                print('Carte trop longue pour une page : pied de page réduit (sans QR code).')
     if not sortie.exists() or sortie.stat().st_size < 1000:
         print('::error::Le PDF de la carte n\'a pas été créé.'); sys.exit(1)
-    print(f'Carte PDF créée : {sortie} ({sortie.stat().st_size // 1024} Ko)')
+    print(f'Carte PDF créée : {sortie} ({nb_pages(sortie)} page(s), {sortie.stat().st_size // 1024} Ko)')
 
 
 if __name__ == '__main__':
