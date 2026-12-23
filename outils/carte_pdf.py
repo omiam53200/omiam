@@ -53,16 +53,18 @@ html, body {{ margin: 0; background: #FEF5EC; color: #16213E; font-family: 'Nuni
 .titre {{ text-align: right; }}
 .titre h1 {{ font-family: 'Marcellus', serif; font-weight: 400; font-size: 34pt; margin: 0; letter-spacing: 1pt; }}
 .titre p {{ margin: 2mm 0 0; color: #D9B78F; font-size: 10.5pt; letter-spacing: 3pt; text-transform: uppercase; font-weight: 700; }}
-.corps {{ padding: 7mm 14mm 3mm; columns: 2; column-gap: 12mm; column-fill: balance; }}
-.rub {{ break-inside: avoid; margin: 0 0 5.5mm; }}
-h2 {{ font-family: 'Marcellus', serif; font-weight: 400; font-size: 15pt; letter-spacing: 1.5pt; text-transform: uppercase; margin: 0 0 3mm;
+.corps {{ padding: 7mm 14mm 3mm; columns: 3; column-gap: 7mm; column-fill: balance; }}
+.rub {{ margin: 0 0 4.5mm; }}
+h2, h3 {{ break-after: avoid; }}
+.ligne, .note {{ break-inside: avoid; }}
+h2 {{ font-family: 'Marcellus', serif; font-weight: 400; font-size: 13pt; letter-spacing: 1.5pt; text-transform: uppercase; margin: 0 0 3mm;
       padding-bottom: 1.5mm; border-bottom: 1.2pt solid #B8936B; }}
-h3 {{ font-size: 10.5pt; color: #7A5C38; margin: 3mm 0 1.2mm; letter-spacing: .5pt; }}
-.ligne {{ display: flex; align-items: baseline; gap: 2mm; font-size: 10.5pt; margin: 0.9mm 0; }}
+h3 {{ font-size: 9.5pt; color: #7A5C38; margin: 3mm 0 1.2mm; letter-spacing: .5pt; }}
+.ligne {{ display: flex; align-items: baseline; gap: 1.5mm; font-size: 9pt; margin: 0.7mm 0; }}
 .nom {{ font-weight: 600; }}
 .pts {{ flex: 1; border-bottom: 1pt dotted #B8936B; transform: translateY(-1mm); }}
 .prix {{ font-weight: 700; white-space: nowrap; }}
-.note {{ font-size: 9pt; font-style: italic; color: #4A5470; margin: 1mm 0 0; }}
+.note {{ font-size: 8pt; font-style: italic; color: #4A5470; margin: 1mm 0 0; }}
 .pied {{ margin: 0 14mm 9mm; padding: 4mm 5mm; background: #FFE7C2; border-radius: 4mm; display: flex; align-items: center; gap: 5mm; break-inside: avoid; }}
 .pied img {{ width: 24mm; height: 24mm; background: #fff; border-radius: 2mm; }}
 .pied div {{ font-size: 9.5pt; line-height: 1.5; }}
