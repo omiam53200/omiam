@@ -186,7 +186,7 @@ def main():
     if len(sys.argv) != 2:
         erreur('Usage : generer_tarifs.py <fichier.csv | lien CSV Google Sheets>')
     rubriques = lignes_valides(lire(sys.argv[1]))
-    nouvel_etat = etat(rubriques)
+    nouvel_etat = json.loads(json.dumps(etat(rubriques), ensure_ascii=False))  # mêmes types que le fichier relu
     ancien_etat = json.loads(ETAT.read_text(encoding='utf-8')) if ETAT.exists() else None
     nav, grille = rendre(rubriques)
     gabarit = GABARIT.read_text(encoding='utf-8')
