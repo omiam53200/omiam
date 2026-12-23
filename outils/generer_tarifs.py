@@ -19,6 +19,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 GABARIT = RACINE / 'outils' / 'tarifs-gabarit.html'
 SORTIE = RACINE / 'site' / 'tarifs-9ac437.html'
+CARTE = RACINE / 'site' / 'carte.html'             # page publique « La carte » : liste SANS prix, entre les repères
 ETAT = RACINE / 'donnees' / 'tarifs-en-ligne.json'   # derniers tarifs publiés (sert à repérer les changements)
 COLONNES = ['Rubrique', 'Sous-rubrique', 'Produit', 'Prix', 'Note']
 MAX_OCTETS, MAX_LIGNES, MAX_CAR = 200_000, 300, 120
@@ -182,6 +183,45 @@ def changements(ancien, nouveau):
     }
 
 
+PRIX_DANS_TEXTE = re.compile(r'\d|€|euro', re.I)   # une remarque qui parle de prix n'apparaît pas sur le site public
+
+
+def rendre_carte(rubriques):
+    """Section « Toute la carte » de la page publique : produits, sous-rubriques et remarques, sans AUCUN prix."""
+    e = html.escape
+    cartes = []
+    for i, (rub, groupes) in enumerate(rubriques.items()):
+        h = [f'<div style="background: {"#FFE7C2" if i % 2 == 0 else "#FEF5EC"}; color: #16213E; border-radius: 24px; padding: 26px; '
+             f'display: flex; flex-direction: column; gap: 8px; break-inside: avoid">',
+             f'<h3 style="margin: 0 0 4px; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; '
+             f'border-bottom: 1.5px solid #B8936B; padding-bottom: 8px">{e(rub)}</h3>']
+        contenu = False
+        for sous, bloc in groupes.items():
+            notes = [n for n in bloc['notes'] if not PRIX_DANS_TEXTE.search(n)]
+            if not bloc['items'] and not notes:
+                continue
+            if sous:
+                h.append(f'<h4 style="margin: 8px 0 0; font-size: 17px; color: #7A5C38; letter-spacing: .5px">{e(sous)}</h4>')
+            if bloc['items']:
+                h.append('<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.45">'
+                         + ''.join(f'<li>{e(prod)}</li>' for prod, _ in bloc['items']) + '</ul>')
+            for n in notes:
+                h.append(f'<p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5470">{e(n)}</p>')
+            contenu = True
+        h.append('</div>')
+        if contenu:
+            cartes.append('\n'.join(h))
+    return ('<!--CARTE-DEBUT-->\n<!-- Section générée automatiquement depuis le Google Sheet (outils/generer_tarifs.py) : ne pas modifier à la main. -->\n'
+            '<section id="toute-la-carte" style="background: #16213E; color: #FBF3E6">\n'
+            '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">\n'
+            '<div style="display: flex; flex-direction: column; gap: 10px">\n'
+            '<span style="font-size: 14px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #D9B78F">Toute la carte</span>\n'
+            '<h2 style="margin: 0; font-size: 46px; letter-spacing: 1px">Tous nos produits</h2>\n'
+            '<p style="margin: 0; font-size: 17px; color: #D5DAE6">Les prix sont affichés en boutique : scannez le QR code sur votre table.</p>\n</div>\n'
+            '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start">\n'
+            + '\n'.join(cartes) + '\n</div>\n</div>\n</section>\n<!--CARTE-FIN-->')
+
+
 def main():
     if len(sys.argv) != 2:
         erreur('Usage : generer_tarifs.py <fichier.csv | lien CSV Google Sheets>')
@@ -194,10 +234,16 @@ def main():
         erreur('Gabarit de page abîmé (repères NAV/TARIFS).')
     page = gabarit.replace('<!--NAV-->', nav).replace('<!--TARIFS-->', grille)
     ancienne = SORTIE.read_text(encoding='utf-8') if SORTIE.exists() else ''
-    if page == ancienne and ancien_etat == nouvel_etat:
+    carte_ancienne = CARTE.read_text(encoding='utf-8')
+    debut, fin = carte_ancienne.find('<!--CARTE-DEBUT-->'), carte_ancienne.find('<!--CARTE-FIN-->')
+    if debut < 0 or fin < debut:
+        erreur('Repères CARTE-DEBUT / CARTE-FIN absents de site/carte.html.')
+    carte = carte_ancienne[:debut] + rendre_carte(rubriques) + carte_ancienne[fin + len('<!--CARTE-FIN-->'):]
+    if page == ancienne and ancien_etat == nouvel_etat and carte == carte_ancienne:
         print('Aucun changement de tarifs.')
         return
     SORTIE.write_text(page, encoding='utf-8')
+    CARTE.write_text(carte, encoding='utf-8')
     ETAT.write_text(json.dumps(nouvel_etat, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     # Résumé des changements pour l'e-mail (chemin fourni par la tâche GitHub)
     if os.environ.get('OMIAM_CHANGEMENTS') and ancien_etat is not None:

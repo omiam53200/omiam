@@ -55,14 +55,14 @@ jobs:
         id: envoi
         if: steps.lien.outputs.ok == '1'
         run: |
-          if git diff --quiet -- site/tarifs-9ac437.html donnees/tarifs-en-ligne.json && [ -z "$(git status --porcelain -- donnees/tarifs-en-ligne.json)" ]; then
+          if git diff --quiet -- site/tarifs-9ac437.html site/carte.html donnees/tarifs-en-ligne.json && [ -z "$(git status --porcelain -- donnees/tarifs-en-ligne.json)" ]; then
             echo "::notice title=Tarifs::Aucun changement de prix."
             echo "change=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/tarifs-9ac437.html donnees/tarifs-en-ligne.json
+          git add site/tarifs-9ac437.html site/carte.html donnees/tarifs-en-ligne.json
           git commit -m "Tarifs mis à jour depuis Google Sheets"
           git push
           echo "change=1" >> "$GITHUB_OUTPUT"
