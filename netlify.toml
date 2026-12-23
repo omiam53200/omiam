@@ -2,6 +2,9 @@
 [build]
   publish = "site"
   command = ""
+  # Ne remettre le site en ligne que si le site lui-même change (économise les crédits Netlify) :
+  # une modification des outils, de la documentation ou de la tâche GitHub ne déclenche pas de mise en ligne.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/ netlify/ netlify.toml package.json package-lock.json"
 
 # Fonctions du compteur de visites (netlify/functions) : /api/vue et /statistiques
 [functions]

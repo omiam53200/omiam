@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: '13 5 * * *'
   workflow_dispatch:
+    inputs:
+      envoi_test:
+        description: "Envoyer quand même la carte actuelle par e-mail (essai)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,18 +47,44 @@ jobs:
 
       - name: Générer la page des prix
         if: steps.lien.outputs.ok == '1'
+        env:
+          OMIAM_CHANGEMENTS: ${{ runner.temp }}/changements.json
         run: python3 outils/generer_tarifs.py "$TARIFS_CSV_URL"
 
       - name: Envoyer si les tarifs ont changé
+        id: envoi
         if: steps.lien.outputs.ok == '1'
         run: |
-          if git diff --quiet -- site/tarifs-9ac437.html; then
+          if git diff --quiet -- site/tarifs-9ac437.html donnees/tarifs-en-ligne.json && [ -z "$(git status --porcelain -- donnees/tarifs-en-ligne.json)" ]; then
             echo "::notice title=Tarifs::Aucun changement de prix."
+            echo "change=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/tarifs-9ac437.html
+          git add site/tarifs-9ac437.html donnees/tarifs-en-ligne.json
           git commit -m "Tarifs mis à jour depuis Google Sheets"
           git push
+          echo "change=1" >> "$GITHUB_OUTPUT"
           echo "::notice title=Tarifs::Nouveaux prix envoyés : Netlify les met en ligne."
+
+      - name: Préparer un envoi de test
+        if: steps.lien.outputs.ok == '1' && steps.envoi.outputs.change == '0' && inputs.envoi_test
+        run: |
+          echo '{"essai": true}' > "$RUNNER_TEMP/changements.json"
+
+      - name: Fabriquer la carte PDF
+        if: steps.lien.outputs.ok == '1' && (steps.envoi.outputs.change == '1' || inputs.envoi_test)
+        run: |
+          [ -f "$RUNNER_TEMP/changements.json" ] || echo '{}' > "$RUNNER_TEMP/changements.json"
+          python3 outils/carte_pdf.py "$RUNNER_TEMP/carte.pdf"
+
+      - name: Envoyer la carte par e-mail
+        if: steps.lien.outputs.ok == '1' && (steps.envoi.outputs.change == '1' || inputs.envoi_test)
+        env:
+          # Secrets chiffrés (Settings › Secrets and variables › Actions › Secrets) — jamais dans le dépôt
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+          # Variable facultative : destinataire(s) ; par défaut l'adresse expéditrice
+          MAIL_TO: ${{ vars.MAIL_TO }}
+        run: python3 outils/envoyer_carte.py "$RUNNER_TEMP/carte.pdf" "$RUNNER_TEMP/changements.json"

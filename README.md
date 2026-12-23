@@ -24,6 +24,15 @@ Les prix sont sur une page à part (`site/tarifs-9ac437.html`), accessible uniqu
 Si le tableau est mal rempli (colonnes changées, aucun produit valide) ou si Google ne répond pas,
 la page en ligne n'est pas modifiée et une erreur apparaît dans l'onglet Actions.
 
+## Carte PDF envoyée par e-mail
+À chaque changement de tarifs (le matin), la tâche GitHub fabrique une carte A4 aux couleurs d'O'miam
+(`outils/carte_pdf.py`) et l'envoie par Gmail avec le résumé des changements (`outils/envoyer_carte.py`).
+Réglages (GitHub › Settings › Secrets and variables › Actions) :
+- onglet **Secrets** (chiffrés) : `MAIL_USER` = adresse Gmail expéditrice, `MAIL_APP_PASSWORD` = mot de passe
+  d'application Google (validation en deux étapes requise) ;
+- onglet **Variables** (facultatif) : `MAIL_TO` = destinataire(s), séparés par des virgules (par défaut : `MAIL_USER`).
+Essai : Actions › « Tarifs depuis Google Sheets » › Run workflow › cocher « Envoyer quand même la carte actuelle ».
+
 ## Statistiques de visite (privées)
 Compteur maison, sans cookie ni adresse IP : chaque page envoie seulement son nom à `/api/vue`
 (fonction Netlify), les visites sont stockées dans Netlify Blobs, regroupées par jour et conservées 13 mois.

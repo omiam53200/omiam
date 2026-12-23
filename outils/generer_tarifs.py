@@ -13,12 +13,13 @@ Sécurité : seule une adresse Google Sheets en https est acceptée ; tout le te
 échappé (aucun HTML n'est interprété) ; tailles limitées. En cas de problème,
 le script s'arrête avec une erreur et la page en ligne n'est pas modifiée.
 """
-import csv, html, io, re, sys, unicodedata, urllib.request
+import csv, html, io, json, os, re, sys, unicodedata, urllib.request
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 GABARIT = RACINE / 'outils' / 'tarifs-gabarit.html'
 SORTIE = RACINE / 'site' / 'tarifs-9ac437.html'
+ETAT = RACINE / 'donnees' / 'tarifs-en-ligne.json'   # derniers tarifs publiés (sert à repérer les changements)
 COLONNES = ['Rubrique', 'Sous-rubrique', 'Produit', 'Prix', 'Note']
 MAX_OCTETS, MAX_LIGNES, MAX_CAR = 200_000, 300, 120
 PRIX_OK = re.compile(r'^(\+)?\s*(\d{1,3})(?:[.,](\d{1,2}))?\s*(?:€|eur|euros?)?$', re.I)
@@ -44,6 +45,12 @@ def avertir(msg):
 
 def lire(source):
     if re.match(r'^https?://', source):
+        # Lien « page web » (pubhtml) au lieu du lien CSV : on le convertit
+        m = re.match(r'^(https://docs\.google\.com/spreadsheets/d/e/[A-Za-z0-9_-]+)/pubhtml(?:\?(.*))?$', source)
+        if m:
+            params = [x for x in (m.group(2) or '').split('&') if x and not x.startswith('output=')]
+            source = m.group(1) + '/pub?' + '&'.join(params + ['output=csv'])
+            avertir('Lien « page web » converti en lien CSV (pensez à corriger TARIFS_CSV_URL).')
         if not source.startswith('https://docs.google.com/spreadsheets/'):
             erreur("Adresse refusée : seul un Google Sheet publié (https://docs.google.com/spreadsheets/...) est accepté.")
         req = urllib.request.Request(source, headers={'User-Agent': 'omiam-tarifs'})
@@ -153,19 +160,49 @@ def rendre(rubriques):
     return nav_html, grille
 
 
+def etat(rubriques):
+    return [{'rubrique': r, 'groupes': [{'sous': s, 'items': b['items'], 'notes': b['notes']} for s, b in g.items()]}
+            for r, g in rubriques.items()]
+
+
+def a_plat(et):
+    return {(r['rubrique'], g['sous'], p): prix for r in et for g in r['groupes'] for p, prix in g['items']}
+
+
+def changements(ancien, nouveau):
+    a, n = a_plat(ancien), a_plat(nouveau)
+    nom = lambda k: k[2] + (f' ({k[1]})' if k[1] else '') + f' — {k[0]}'
+    return {
+        'modifies': [[nom(k), a[k] or '—', n[k] or '—'] for k in n if k in a and a[k] != n[k]],
+        'ajoutes': [[nom(k), n[k] or '—'] for k in n if k not in a],
+        'retires': [[nom(k), a[k] or '—'] for k in a if k not in n],
+        'autres': json.dumps([[r['rubrique'], [g['notes'] for g in r['groupes']]] for r in ancien], ensure_ascii=False)
+                  != json.dumps([[r['rubrique'], [g['notes'] for g in r['groupes']]] for r in nouveau], ensure_ascii=False)
+                  or [r['rubrique'] for r in ancien] != [r['rubrique'] for r in nouveau],
+    }
+
+
 def main():
     if len(sys.argv) != 2:
         erreur('Usage : generer_tarifs.py <fichier.csv | lien CSV Google Sheets>')
-    nav, grille = rendre(lignes_valides(lire(sys.argv[1])))
+    rubriques = lignes_valides(lire(sys.argv[1]))
+    nouvel_etat = etat(rubriques)
+    ancien_etat = json.loads(ETAT.read_text(encoding='utf-8')) if ETAT.exists() else None
+    nav, grille = rendre(rubriques)
     gabarit = GABARIT.read_text(encoding='utf-8')
     if gabarit.count('<!--NAV-->') != 1 or gabarit.count('<!--TARIFS-->') != 1:
         erreur('Gabarit de page abîmé (repères NAV/TARIFS).')
     page = gabarit.replace('<!--NAV-->', nav).replace('<!--TARIFS-->', grille)
     ancienne = SORTIE.read_text(encoding='utf-8') if SORTIE.exists() else ''
-    if page == ancienne:
+    if page == ancienne and ancien_etat == nouvel_etat:
         print('Aucun changement de tarifs.')
         return
     SORTIE.write_text(page, encoding='utf-8')
+    ETAT.write_text(json.dumps(nouvel_etat, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # Résumé des changements pour l'e-mail (chemin fourni par la tâche GitHub)
+    if os.environ.get('OMIAM_CHANGEMENTS') and ancien_etat is not None:
+        Path(os.environ['OMIAM_CHANGEMENTS']).write_text(
+            json.dumps(changements(ancien_etat, nouvel_etat), ensure_ascii=False), encoding='utf-8')
     print(f'Page des prix mise à jour : {SORTIE.relative_to(RACINE)}')
 
 

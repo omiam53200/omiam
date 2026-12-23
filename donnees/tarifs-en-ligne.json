@@ -1,0 +1,270 @@
+[
+ {
+  "rubrique": "Côté salé",
+  "groupes": [
+   {
+    "sous": "",
+    "items": [
+     [
+      "Burger premium saumon, avocat",
+      "8,00 €"
+     ],
+     [
+      "Bagel",
+      "[PRIX]"
+     ],
+     [
+      "Sandwich",
+      "[PRIX]"
+     ],
+     [
+      "Salade Veggie",
+      "[PRIX]"
+     ],
+     [
+      "Salade César",
+      "[PRIX]"
+     ]
+    ],
+    "notes": [
+     "[Détail des garnitures et suppléments]"
+    ]
+   }
+  ]
+ },
+ {
+  "rubrique": "Côté sucré",
+  "groupes": [
+   {
+    "sous": "",
+    "items": [
+     [
+      "Cookie",
+      "[PRIX]"
+     ],
+     [
+      "Carrot cake",
+      "[PRIX]"
+     ],
+     [
+      "Brownie",
+      "[PRIX]"
+     ],
+     [
+      "Muffin",
+      "[PRIX]"
+     ]
+    ],
+    "notes": []
+   }
+  ]
+ },
+ {
+  "rubrique": "Boissons chaudes",
+  "groupes": [
+   {
+    "sous": "",
+    "items": [
+     [
+      "Espresso",
+      "1,50 €"
+     ],
+     [
+      "Espresso doppio",
+      "2,80 €"
+     ],
+     [
+      "Espresso macchiato",
+      "1,80 €"
+     ],
+     [
+      "Café",
+      "1,50 €"
+     ],
+     [
+      "Café long",
+      "2,00 €"
+     ],
+     [
+      "Americano",
+      "2,00 €"
+     ],
+     [
+      "Long black",
+      "2,00 €"
+     ],
+     [
+      "Cortado",
+      "2,20 €"
+     ],
+     [
+      "Café au lait",
+      "2,00 €"
+     ],
+     [
+      "Flat white",
+      "2,80 €"
+     ],
+     [
+      "Cappuccino",
+      "2,90 €"
+     ],
+     [
+      "Latte macchiato",
+      "3,20 €"
+     ],
+     [
+      "Mocaccino",
+      "3,50 €"
+     ],
+     [
+      "Chocolat chaud",
+      "2,50 €"
+     ],
+     [
+      "Thé noir",
+      "1,00 €"
+     ],
+     [
+      "Thé fruits rouges",
+      "1,00 €"
+     ],
+     [
+      "Thé à la menthe",
+      "1,00 €"
+     ]
+    ],
+    "notes": []
+   }
+  ]
+ },
+ {
+  "rubrique": "Boissons froides",
+  "groupes": [
+   {
+    "sous": "Smoothies",
+    "items": [
+     [
+      "Red Sunset",
+      "6,00 €"
+     ],
+     [
+      "Red Kiss",
+      "6,00 €"
+     ],
+     [
+      "Sweet Banana",
+      "6,00 €"
+     ],
+     [
+      "Funky Lime",
+      "6,00 €"
+     ],
+     [
+      "Pink Dragon",
+      "6,00 €"
+     ],
+     [
+      "Green Melon",
+      "6,00 €"
+     ],
+     [
+      "Pina Tropic",
+      "6,00 €"
+     ],
+     [
+      "Coco Disco",
+      "6,00 €"
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Ice latte",
+    "items": [
+     [
+      "Ice latte",
+      "4,50 €"
+     ],
+     [
+      "Lait classique",
+      "gratuit"
+     ],
+     [
+      "Lait végétal",
+      "+0,50 €"
+     ]
+    ],
+    "notes": [
+     "Sirops au choix : noisette, caramel ou vanille"
+    ]
+   },
+   {
+    "sous": "Matcha",
+    "items": [
+     [
+      "Matcha nature",
+      "4,50 €"
+     ],
+     [
+      "Matcha fruits rouges",
+      "5,00 €"
+     ],
+     [
+      "Matcha mangue",
+      "5,00 €"
+     ],
+     [
+      "Matcha caramel",
+      "5,00 €"
+     ],
+     [
+      "Matcha banane caramel",
+      "5,50 €"
+     ]
+    ],
+    "notes": [
+     "Laits végétaux au choix : coco, amande ou avoine — +0,50 €"
+    ]
+   },
+   {
+    "sous": "Fraîcheur",
+    "items": [
+     [
+      "Thé glacé",
+      "[PRIX]"
+     ],
+     [
+      "Citronnade",
+      "[PRIX]"
+     ],
+     [
+      "Compote",
+      "1,00 €"
+     ],
+     [
+      "Capri-Sun",
+      "1,00 €"
+     ],
+     [
+      "Canette 33 cl",
+      "2,00 €"
+     ],
+     [
+      "Eau 50 cl",
+      "2,00 €"
+     ],
+     [
+      "San Pellegrino 50 cl",
+      "[PRIX]"
+     ],
+     [
+      "Cristaline fruitée 50 cl",
+      "2,00 €"
+     ]
+    ],
+    "notes": []
+   }
+  ]
+ }
+]

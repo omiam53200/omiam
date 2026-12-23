@@ -10,6 +10,10 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 - Le menu et le pied de page sont recopiés dans chaque page : toute modification doit être faite dans les 4.
 - **La page des prix est générée**, ne jamais la modifier à la main : la source est le Google Sheet du commerçant (lien dans la variable GitHub `TARIFS_CSV_URL`). `outils/generer_tarifs.py` la fabrique à partir du gabarit `outils/tarifs-gabarit.html` ; la tâche `.github/workflows/tarifs.yml` vérifie le tableau **une fois par jour, vers 6 h 13 (hiver) / 7 h 13 (été)** et envoie la page si un prix a changé. Règle convenue : les changements de prix se font la veille au soir. Pour changer la mise en page de cette page, modifier le gabarit ou le générateur. `donnees/tarifs.csv` n'est que le modèle de départ du tableau.
 
+## Carte PDF par e-mail
+- À chaque changement de prix, la tâche `tarifs.yml` met à jour `donnees/tarifs-en-ligne.json` (état publié, sert au calcul des changements), fabrique la carte A4 (`outils/carte_pdf.py`, Chrome sans fenêtre) et l'envoie par Gmail (`outils/envoyer_carte.py`) avec le résumé des changements.
+- Identifiants d'envoi uniquement dans les **Secrets** GitHub `MAIL_USER` / `MAIL_APP_PASSWORD` (mot de passe d'application Google) ; destinataires dans la variable `MAIL_TO`. Ne jamais afficher ces valeurs dans un journal.
+
 ## Statistiques
 - Compteur maison : `site/stats.js` (sur les 4 pages, à garder sur toute nouvelle page) → fonction `netlify/functions/vue.mjs` (`/api/vue`) → Netlify Blobs (store `statistiques`). Aucune IP, aucun cookie, « Do Not Track » respecté, robots ignorés, conservation 13 mois.
 - Tableau de bord privé : `netlify/functions/statistiques.mjs` (`/statistiques`), Basic Auth avec les variables Netlify `STATS_USER` / `STATS_PASSWORD` (jamais dans le dépôt ; sans elles, accès fermé).
@@ -29,6 +33,8 @@ Conçu et maintenu par Bruno Jousseaume avec Claude, à partir d'une maquette su
 
 ## Crédits Netlify (offre gratuite)
 - 300 crédits par mois ; **chaque mise en production coûte 15 crédits** (≈ 20 par mois). Regrouper les modifications du site en un seul envoi ; ne pas multiplier les petits commits poussés sur `main`.
+- `netlify.toml` (`ignore`) : Netlify ne republie que si `site/`, `netlify/`, `netlify.toml` ou `package*.json` changent ; une modification des outils ou de la documentation ne coûte rien.
+- Le dépôt doit rester **public** (compte propriétaire omiam53200) : sur l'offre gratuite, un dépôt privé bloque les mises en ligne (« Unrecognized Git contributor »).
 
 ## Sécurité
 - Politique de sécurité stricte (`site/_headers` pour Netlify, `site/.htaccess` pour Apache/OVH) : aucun script en ligne, aucune ressource externe. Tout script va dans un fichier `.js` du site.
