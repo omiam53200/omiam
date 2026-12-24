@@ -53,7 +53,7 @@
     ]
    },
    {
-    "sous": "",
+    "sous": "Salade",
     "items": [
      [
       "Salade Veggie",
@@ -62,15 +62,27 @@
      [
       "Salade César",
       "8,50 €"
-     ],
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Panini",
+    "items": [
      [
       "Panini 3 fromages",
-      ""
+      "6,00 €"
      ],
      [
       "Panini Poulet",
-      ""
-     ],
+      "6,00 €"
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Wrap",
+    "items": [
      [
       "Wrap Poulet César",
       "6,30 €"
@@ -78,7 +90,13 @@
      [
       "Wrap Saumon",
       "7,00 €"
-     ],
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "sous": "Plats chauds",
+    "items": [
      [
       "Lasagnes",
       "9,90 €"
