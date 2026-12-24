@@ -51,22 +51,16 @@ jobs:
           OMIAM_CHANGEMENTS: ${{ runner.temp }}/changements.json
         run: python3 outils/generer_tarifs.py "$TARIFS_CSV_URL"
 
-      - name: Envoyer si les tarifs ont changé
+      - name: Repérer un changement
         id: envoi
         if: steps.lien.outputs.ok == '1'
         run: |
           if git diff --quiet -- site/tarifs-9ac437.html site/carte.html donnees/tarifs-en-ligne.json && [ -z "$(git status --porcelain -- donnees/tarifs-en-ligne.json)" ]; then
             echo "::notice title=Tarifs::Aucun changement de prix."
             echo "change=0" >> "$GITHUB_OUTPUT"
-            exit 0
+          else
+            echo "change=1" >> "$GITHUB_OUTPUT"
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/tarifs-9ac437.html site/carte.html donnees/tarifs-en-ligne.json
-          git commit -m "Tarifs mis à jour depuis Google Sheets"
-          git push
-          echo "change=1" >> "$GITHUB_OUTPUT"
-          echo "::notice title=Tarifs::Nouveaux prix envoyés : Netlify les met en ligne."
 
       - name: Préparer un envoi de test
         if: steps.lien.outputs.ok == '1' && steps.envoi.outputs.change == '0' && inputs.envoi_test
@@ -78,6 +72,18 @@ jobs:
         run: |
           [ -f "$RUNNER_TEMP/changements.json" ] || echo '{}' > "$RUNNER_TEMP/changements.json"
           python3 outils/carte_pdf.py "$RUNNER_TEMP/carte.pdf"
+          # Nom FIXE, jamais renommé : la nouvelle version remplace la précédente sur le site
+          if [ "${{ steps.envoi.outputs.change }}" = "1" ]; then cp "$RUNNER_TEMP/carte.pdf" site/tarifs-9ac437.pdf; fi
+
+      - name: Mettre en ligne les nouveaux tarifs
+        if: steps.lien.outputs.ok == '1' && steps.envoi.outputs.change == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/tarifs-9ac437.html site/tarifs-9ac437.pdf site/carte.html donnees/tarifs-en-ligne.json
+          git commit -m "Tarifs mis à jour depuis Google Sheets"
+          git push
+          echo "::notice title=Tarifs::Nouveaux prix et carte PDF envoyés : Netlify les met en ligne."
 
       - name: Envoyer la carte par e-mail
         if: steps.lien.outputs.ok == '1' && (steps.envoi.outputs.change == '1' || inputs.envoi_test)

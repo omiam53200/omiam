@@ -15,3 +15,8 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Carte PDF : nom fixe, remplacée à chaque mise à jour ; jamais indexée, jamais servie depuis un cache périmé
+/tarifs-9ac437.pdf
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-cache, must-revalidate
